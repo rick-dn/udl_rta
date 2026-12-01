@@ -1,0 +1,61 @@
+# udl_rta — ignored files
+#
+# Note: third_party/mavlink IS tracked. The MAVLink headers are deliberately
+# vendored with provenance recorded in third_party/mavlink/VERSION.md, so the
+# build is reproducible without a network fetch or a submodule.
+
+# ---- build trees -------------------------------------------------------------
+/build/
+/build-*/
+/cmake-build-*/
+
+# in-source configure (shouldn't happen, but don't let it get committed)
+/CMakeCache.txt
+/CMakeFiles/
+/cmake_install.cmake
+/CTestTestfile.cmake
+/Testing/
+/compile_commands.json
+
+# ---- coverage (STD-011) ------------------------------------------------------
+*.gcda
+*.gcno
+*.gcov
+*.info
+/coverage/
+
+# ---- analysis / sanitizer output (STD-009, STD-010) --------------------------
+*.plist
+/clang-tidy.log
+/cppcheck.log
+asan.log*
+ubsan.log*
+
+# ---- SITL / flight artefacts -------------------------------------------------
+# dropped in the working directory by SITL and by log pulls
+eeprom.bin
+mav.parm
+*.tlog
+*.tlog.raw
+*.BIN
+*.bin.log
+/logs/
+/sim/logs/
+
+# ---- runtime output ----------------------------------------------------------
+*.log
+/run/
+
+# ---- editors / OS ------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ---- local tool state --------------------------------------------------------
+__pycache__/
+*.pyc
+.cache/
+.claude/settings.local.json
