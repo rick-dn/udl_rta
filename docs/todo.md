@@ -159,3 +159,29 @@ own. Done so far: `start_all.sh --start --mavlink` no longer starts MAVROS. Item
 39. Tooling: install clang-tidy (STD-009); **[D11 — MEASURE]** GCC 14+ for MC/DC (STD-011).
 40. Baseline REQUIREMENTS.md once the **Decisions to take** table above is cleared —
     every `[bracketed]` value resolved and every `[DECISION]` tag removed.
+
+## FcLink — TBD (deferred, not needed now)
+
+Writable today without a live link, but deliberately left until the phase that needs
+them. Listed here so they are not mistaken for oversights. Only item 41 is needed
+before the core (it feeds the L2 interlocks in Step 3); 42–44 belong to later phases.
+
+41. **TBD — OWN-004 foreign HEARTBEAT detection.** `from_autopilot()` in
+    [fc_link.cpp](../mavlink/src/fc_link.cpp) drops other systems' traffic silently,
+    with no counter and nothing in `LinkStatus`. Needs a flag and a count, fed to the
+    L2 interlocks. Same ground as item 31. (OWN-004)
+42. **TBD — LNK-005 `send_vision_estimate()`.** Does not exist; blocks the GPS-denied
+    path. `ODOMETRY` preferred over `VISION_POSITION_ESTIMATE` for its covariance and
+    `reset_counter`. Gated on D6. See item 34. (LNK-005)
+43. **TBD — SerialTransport.** Only `TcpTransport` exists, so there is no path to real
+    hardware, and no `TIOCEXCL` / `flock` exclusive open. See item 33. (SYS-001)
+44. **TBD — `tests/mavlink/test_fc_link.cpp`.** FcLink is the only module with no unit
+    test: ack matching, the retry FSM and `reset_session()` are covered by nothing.
+    A fake `Transport` is the only way to reach the paths SITL cannot force on demand
+    (retry exhaustion → `TimedOut`, bad CRC → `parse_errors`, sequence gaps). The fake
+    has been declined twice in favour of live testing; recorded, not re-argued.
+    Related: item 8.
+
+**Closed, for the record:** STATUSTEXT stays latest-only — no queue. The `TimedOut`
+defect (a full TX ring could retry forever because `attempts` only counted successful
+queues) is fixed in `send_slot()`.

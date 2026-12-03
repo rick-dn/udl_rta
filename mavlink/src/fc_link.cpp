@@ -476,11 +476,12 @@ bool FcLink::send_slot(CommandKind kind, std::uint64_t now) noexcept {
     // Pending even if queueing failed: the retry timer will try again.
     s.status.state = CommandState::Pending;
     s.last_send_us = now;
-    if (!queue(msg)) {
-        return false;
-    }
+    // The attempt is counted whether or not it reached the wire. Counting only
+    // successful queues would let a persistently full TX ring retry forever,
+    // so the slot could never reach TimedOut and command_status() would report
+    // Pending indefinitely for a command that is never going to be sent.
     ++s.status.attempts;
-    return true;
+    return queue(msg);
 }
 
 bool FcLink::start_mode(CopterMode mode) noexcept {

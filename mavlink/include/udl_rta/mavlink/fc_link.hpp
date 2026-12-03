@@ -120,7 +120,8 @@ enum class CommandState : std::uint8_t {
 struct CommandStatus {
     CommandState state{CommandState::Idle};
     std::uint8_t mav_result{0U};  // MAV_RESULT from the ack (Accepted / Rejected)
-    std::uint8_t attempts{0U};    // sends so far, including the first
+    std::uint8_t attempts{0U};    // attempts so far, including the first and
+                                  // any that could not be queued (TX ring full)
 };
 
 struct LinkStatus {
